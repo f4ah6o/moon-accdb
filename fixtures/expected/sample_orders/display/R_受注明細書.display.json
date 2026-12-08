@@ -1,0 +1,194 @@
+{
+  "ir_version": 1,
+  "report": "R_受注明細書",
+  "fonts": [
+    "MS Pゴシック"
+  ],
+  "pages": [
+    {
+      "number": 1,
+      "width": 595.3,
+      "height": 841.9,
+      "commands": [
+        [
+          "Text",
+          {
+            "rect": {
+              "left": 0.0,
+              "top": 6.0,
+              "width": 150.0,
+              "height": 18.0
+            },
+            "text": "受注明細書",
+            "font": {
+              "family": "MS Pゴシック",
+              "size_pt": 14.0,
+              "weight": 400,
+              "italic": false,
+              "underline": false
+            },
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "align": "Left",
+            "valign": "Top",
+            "clip": true
+          }
+        ],
+        [
+          "Text",
+          {
+            "rect": {
+              "left": 270.0,
+              "top": 18.0,
+              "width": 72.0,
+              "height": 15.0
+            },
+            "text": "商品名",
+            "font": {
+              "family": "MS Pゴシック",
+              "size_pt": 10.0,
+              "weight": 400,
+              "italic": false,
+              "underline": false
+            },
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "align": "Left",
+            "valign": "Top",
+            "clip": true
+          }
+        ],
+        [
+          "Line",
+          {
+            "x1": 0.0,
+            "y1": 36.0,
+            "x2": 510.3,
+            "y2": 36.0,
+            "width": 0.75,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "dash": []
+          }
+        ],
+        [
+          "Text",
+          {
+            "rect": {
+              "left": 0.0,
+              "top": 39.0,
+              "width": 72.0,
+              "height": 15.0
+            },
+            "text": "1",
+            "font": {
+              "family": "MS Pゴシック",
+              "size_pt": 10.0,
+              "weight": 400,
+              "italic": false,
+              "underline": false
+            },
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "align": "Left",
+            "valign": "Top",
+            "clip": true
+          }
+        ],
+        [
+          "Text",
+          {
+            "rect": {
+              "left": 270.0,
+              "top": 39.0,
+              "width": 144.0,
+              "height": 15.0
+            },
+            "text": "ボルトM8",
+            "font": {
+              "family": "MS Pゴシック",
+              "size_pt": 10.0,
+              "weight": 400,
+              "italic": false,
+              "underline": false
+            },
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "align": "Left",
+            "valign": "Top",
+            "clip": true
+          }
+        ],
+        [
+          "Text",
+          {
+            "rect": {
+              "left": 420.0,
+              "top": 39.0,
+              "width": 90.0,
+              "height": 15.0
+            },
+            "text": "1,320",
+            "font": {
+              "family": "MS Pゴシック",
+              "size_pt": 10.0,
+              "weight": 400,
+              "italic": false,
+              "underline": false
+            },
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "align": "Right",
+            "valign": "Top",
+            "clip": true
+          }
+        ],
+        [
+          "Text",
+          {
+            "rect": {
+              "left": 220.0,
+              "top": 823.9,
+              "width": 72.0,
+              "height": 15.0
+            },
+            "text": "1/1",
+            "font": {
+              "family": "MS Pゴシック",
+              "size_pt": 10.0,
+              "weight": 400,
+              "italic": false,
+              "underline": false
+            },
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "align": "Center",
+            "valign": "Top",
+            "clip": true
+          }
+        ]
+      ]
+    }
+  ]
+}

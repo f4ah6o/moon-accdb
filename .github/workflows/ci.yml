@@ -1,0 +1,45 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  moon:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [js, wasm-gc, native]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon check --target ${{ matrix.target }}
+      - run: moon test --target ${{ matrix.target }}
+  api-and-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Public API (.mbti) is committed
+        run: |
+          moon info
+          git diff --exit-code -- '*.mbti'
+      - run: npm ci
+      - name: Schemas are generated, not hand-edited
+        run: python3 scripts/gen_schemas.py --check
+      - run: node scripts/validate_schemas.mjs
+      - run: node scripts/check_pkg_deps.mjs
+      - name: Fixtures round-trip through the MoonBit types
+        run: |
+          moon build --target native
+          find fixtures/expected -name '*.json' | sort | while read -r f; do
+            ./_build/native/debug/build/cmd/accdbc/accdbc.exe validate "$f"
+          done

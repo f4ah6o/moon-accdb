@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/ir/protocol"
+
+import {
+  "f4ah6o/accdb/ir/display",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum FromWorker {
+  Ready(manifest~ : @json.Json)
+  ReportPages(@display.DisplayList)
+  HostCall(call_id~ : Int32, kind~ : String, payload~ : @json.Json)
+  Error(code~ : String, message~ : String)
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum ToWorker {
+  OpenPackage(url~ : String)
+  RunReport(name~ : String, args~ : Map[String, @json.Json])
+  OpenForm(name~ : String)
+  Resume(call_id~ : Int32, value~ : @json.Json)
+  Cancel(call_id~ : Int32)
+}
+
+// Type aliases
+
+// Traits

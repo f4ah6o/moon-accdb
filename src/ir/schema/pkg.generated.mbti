@@ -1,0 +1,106 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/ir/schema"
+
+import {
+  "f4ah6o/accdb/ir/expr",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum AccessType {
+  Text(size~ : Int32)
+  Memo
+  Byte
+  Integer
+  Long
+  Single
+  Double
+  Currency
+  Decimal(precision~ : Int32, scale~ : Int32)
+  DateTime
+  YesNo
+  AutoNumber
+  Guid
+  OleObject
+  Attachment
+  Hyperlink
+  Calculated(expr~ : @expr.ExprText)
+  MultiValue(of~ : AccessType)
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ColumnDef {
+  name : String
+  access_type : AccessType
+  sqlite_type : String
+  required : Bool
+  allow_zero_length : Bool
+  default_value : @expr.ExprText?
+  validation_rule : @expr.ExprText?
+  caption : String?
+  description : String?
+  ordinal : Int32
+  extra : Map[String, String]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct FieldPair {
+  field : String
+  foreign_field : String
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct IndexColumn {
+  column : String
+  descending : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct IndexDef {
+  name : String
+  columns : Array[IndexColumn]
+  primary : Bool
+  unique : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct LinkInfo {
+  connect : String
+  source_table : String
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct RelationDef {
+  name : String
+  table : String
+  foreign_table : String
+  fields : Array[FieldPair]
+  enforce : Bool
+  cascade_update : Bool
+  cascade_delete : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct SchemaIr {
+  ir_version : Int32
+  tables : Array[TableDef]
+  relations : Array[RelationDef]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct TableDef {
+  name : String
+  columns : Array[ColumnDef]
+  indexes : Array[IndexDef]
+  link : LinkInfo?
+}
+
+// Type aliases
+
+// Traits

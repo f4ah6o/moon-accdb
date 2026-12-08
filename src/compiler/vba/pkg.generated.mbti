@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/compiler/vba"
+
+import {
+  "f4ah6o/accdb/ir/common",
+}
+
+// Values
+pub fn parse_module(String, name~ : String, kind~ : @f4ah6o/accdb/ir/vba.ModuleKind) -> @f4ah6o/accdb/ir/vba.VbaModuleIr raise @common.IrError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

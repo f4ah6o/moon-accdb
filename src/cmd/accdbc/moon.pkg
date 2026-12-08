@@ -1,0 +1,15 @@
+warnings = "-result_error_return"
+
+import {
+  "f4ah6o/accdb/validate",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
+
+options(
+  "allow-experimental-packages": true,
+)
+
+supported_targets = "native"

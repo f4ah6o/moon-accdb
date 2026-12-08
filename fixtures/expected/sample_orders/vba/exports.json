@@ -1,0 +1,23 @@
+{
+  "ir_version": 1,
+  "functions": [
+    {
+      "module_name": "M_共通",
+      "name": "税込",
+      "params": [
+        {
+          "name": "金額",
+          "type_name": "Currency",
+          "by_ref": false,
+          "optional": false,
+          "param_array": false
+        }
+      ],
+      "return_type": "Currency",
+      "callable_from": [
+        "sql",
+        "expr"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f4ah6o/moon-accdb/schemas/raw/raw-schema.schema.json",
+  "title": "raw_dump/schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "raw_version",
+    "tables",
+    "relations"
+  ],
+  "properties": {
+    "raw_version": {
+      "const": 1
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "columns",
+          "indexes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "connect": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_table": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "dao_type",
+                "attributes",
+                "required",
+                "allow_zero_length",
+                "ordinal"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "dao_type": {
+                  "type": "integer"
+                },
+                "size": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "attributes": {
+                  "type": "integer"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "allow_zero_length": {
+                  "type": "boolean"
+                },
+                "default_value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "validation_rule": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ordinal": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "indexes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "fields",
+                "primary",
+                "unique"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ],
+                    "items": false
+                  }
+                },
+                "primary": {
+                  "type": "boolean"
+                },
+                "unique": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "table",
+          "foreign_table",
+          "fields",
+          "attributes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "foreign_table": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "integer"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "items": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

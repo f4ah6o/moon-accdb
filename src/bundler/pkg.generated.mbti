@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/bundler"
+
+import {
+  "f4ah6o/accdb/ir/common",
+}
+
+// Values
+pub fn bundle(String) -> Unit raise @common.IrError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

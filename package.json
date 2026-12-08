@@ -1,0 +1,12 @@
+{
+  "name": "moon-accdb-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "schemas": "python3 scripts/gen_schemas.py",
+    "validate": "node scripts/validate_schemas.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/compiler/saveastext"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/form",
+  "f4ah6o/accdb/ir/report",
+}
+
+// Values
+pub fn parse_form(String, file~ : String) -> @form.FormIr raise @common.IrError
+
+pub fn parse_report(String, file~ : String) -> @report.ReportIr raise @common.IrError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

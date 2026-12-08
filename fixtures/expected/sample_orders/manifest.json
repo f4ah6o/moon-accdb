@@ -1,0 +1,63 @@
+{
+  "format": "baccdb",
+  "format_version": 1,
+  "app_name": "sample_orders",
+  "source": {
+    "accdb_file": "sample_orders.accdb",
+    "extractor": "export_accdb.ps1",
+    "extractor_version": "0.0.1"
+  },
+  "startup": {
+    "kind": "Form",
+    "name": "F_検索"
+  },
+  "datasource": [
+    "SqliteOpfs",
+    {
+      "db_path": "db/data.sqlite"
+    }
+  ],
+  "objects": [
+    {
+      "kind": "Table",
+      "name": "T_顧客"
+    },
+    {
+      "kind": "Table",
+      "name": "T_商品"
+    },
+    {
+      "kind": "Table",
+      "name": "T_受注"
+    },
+    {
+      "kind": "Table",
+      "name": "T_受注明細"
+    },
+    {
+      "kind": "Table",
+      "name": "L_外部担当者"
+    },
+    {
+      "kind": "Query",
+      "name": "Q_受注明細"
+    },
+    {
+      "kind": "Query",
+      "name": "Q_月別集計"
+    },
+    {
+      "kind": "Form",
+      "name": "F_検索"
+    },
+    {
+      "kind": "Report",
+      "name": "R_受注明細書"
+    },
+    {
+      "kind": "Module",
+      "name": "M_共通"
+    }
+  ],
+  "assets": []
+}

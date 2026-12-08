@@ -1,0 +1,306 @@
+{
+  "raw_version": 1,
+  "tables": [
+    {
+      "name": "T_顧客",
+      "connect": null,
+      "source_table": null,
+      "columns": [
+        {
+          "name": "顧客ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 16,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 0
+        },
+        {
+          "name": "顧客名",
+          "dao_type": 10,
+          "size": 50,
+          "attributes": 0,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 1
+        },
+        {
+          "name": "電話",
+          "dao_type": 10,
+          "size": 20,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 2
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "fields": [
+            [
+              "顧客ID",
+              false
+            ]
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "T_商品",
+      "connect": null,
+      "source_table": null,
+      "columns": [
+        {
+          "name": "商品ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 16,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 0
+        },
+        {
+          "name": "商品名",
+          "dao_type": 10,
+          "size": 80,
+          "attributes": 0,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 1
+        },
+        {
+          "name": "単価",
+          "dao_type": 5,
+          "size": null,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": "0",
+          "validation_rule": null,
+          "ordinal": 2
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "fields": [
+            [
+              "商品ID",
+              false
+            ]
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "T_受注",
+      "connect": null,
+      "source_table": null,
+      "columns": [
+        {
+          "name": "受注ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 16,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 0
+        },
+        {
+          "name": "顧客ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 0,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 1
+        },
+        {
+          "name": "受注日",
+          "dao_type": 8,
+          "size": null,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": "Date()",
+          "validation_rule": null,
+          "ordinal": 2
+        },
+        {
+          "name": "出荷済",
+          "dao_type": 1,
+          "size": null,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 3
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "fields": [
+            [
+              "受注ID",
+              false
+            ]
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "T_受注明細",
+      "connect": null,
+      "source_table": null,
+      "columns": [
+        {
+          "name": "明細ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 16,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 0
+        },
+        {
+          "name": "受注ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 0,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 1
+        },
+        {
+          "name": "商品ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 0,
+          "required": true,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 2
+        },
+        {
+          "name": "数量",
+          "dao_type": 3,
+          "size": null,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": "1",
+          "validation_rule": null,
+          "ordinal": 3
+        },
+        {
+          "name": "金額",
+          "dao_type": 5,
+          "size": null,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 4
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "fields": [
+            [
+              "明細ID",
+              false
+            ]
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "L_外部担当者",
+      "connect": "ODBC;DSN=legacy_erp;UID=app;",
+      "source_table": "dbo.staff",
+      "columns": [
+        {
+          "name": "担当ID",
+          "dao_type": 4,
+          "size": null,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 0
+        },
+        {
+          "name": "氏名",
+          "dao_type": 10,
+          "size": 40,
+          "attributes": 0,
+          "required": false,
+          "allow_zero_length": false,
+          "default_value": null,
+          "validation_rule": null,
+          "ordinal": 1
+        }
+      ],
+      "indexes": []
+    }
+  ],
+  "relations": [
+    {
+      "name": "T_顧客T_受注",
+      "table": "T_顧客",
+      "foreign_table": "T_受注",
+      "fields": [
+        [
+          "顧客ID",
+          "顧客ID"
+        ]
+      ],
+      "attributes": 0
+    },
+    {
+      "name": "T_受注T_受注明細",
+      "table": "T_受注",
+      "foreign_table": "T_受注明細",
+      "fields": [
+        [
+          "受注ID",
+          "受注ID"
+        ]
+      ],
+      "attributes": 4096
+    }
+  ]
+}

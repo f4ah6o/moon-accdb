@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/ir/expr"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Expr {
+  Lit(Literal)
+  Ident(Array[String])
+  BangRef(Array[String])
+  Call(name~ : String, args~ : Array[Expr])
+  Unary(op~ : String, Expr)
+  Binary(op~ : String, Expr, Expr)
+  Param(name~ : String)
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ExprText {
+  raw : String
+  ast : Expr?
+}
+pub fn ExprText::raw_only(String) -> Self
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Literal {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Double(Double)
+  Currency(Int64)
+  Text(String)
+  Date(String)
+}
+
+// Type aliases
+
+// Traits
