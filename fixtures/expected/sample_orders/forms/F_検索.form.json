@@ -1,0 +1,64 @@
+{
+  "ir_version": 1,
+  "name": "F_検索",
+  "record_source": "",
+  "default_view": "Single",
+  "allow_edits": true,
+  "allow_additions": true,
+  "allow_deletions": true,
+  "width": 360.0,
+  "controls": [
+    {
+      "name": "txt開始日",
+      "control_type": "TextBox",
+      "rect": {
+        "left": 90.0,
+        "top": 12.0,
+        "width": 120.0,
+        "height": 15.0
+      },
+      "visible": true,
+      "enabled": true,
+      "events": [],
+      "extra": {
+        "Format": "Short Date"
+      }
+    },
+    {
+      "name": "cmd印刷",
+      "control_type": "CommandButton",
+      "rect": {
+        "left": 225.0,
+        "top": 12.0,
+        "width": 90.0,
+        "height": 21.0
+      },
+      "caption": "印刷",
+      "visible": true,
+      "enabled": true,
+      "events": [
+        {
+          "event": "OnClick",
+          "handler": [
+            "VbaProc",
+            {
+              "module_name": "Form_F_検索",
+              "proc_name": "cmd印刷_Click"
+            }
+          ]
+        }
+      ],
+      "extra": {}
+    }
+  ],
+  "code_behind": "Form_F_検索",
+  "source": {
+    "file": "forms/F_検索.txt",
+    "line": 3,
+    "col": 1
+  },
+  "extra": {
+    "RecordSelectors": "NotDefault",
+    "Caption": "受注検索"
+  }
+}

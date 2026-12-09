@@ -1,0 +1,115 @@
+{
+  "ir_version": 1,
+  "modules": [
+    {
+      "name": "M_共通",
+      "kind": "Standard",
+      "option_explicit": true,
+      "option_compare": "Database",
+      "declares": [
+        {
+          "name": "GetTickCount",
+          "library": "kernel32",
+          "raw": "Declare PtrSafe Function GetTickCount Lib \"kernel32\" () As Long"
+        }
+      ],
+      "procs": [
+        {
+          "name": "税込",
+          "proc_kind": "Function",
+          "visibility": "Public",
+          "params": [
+            {
+              "name": "金額",
+              "type_name": "Currency",
+              "by_ref": false,
+              "optional": false,
+              "param_array": false
+            }
+          ],
+          "return_type": "Currency",
+          "span": {
+            "file": "modules/M_共通.bas",
+            "line": 7,
+            "col": 1
+          }
+        },
+        {
+          "name": "Excel出力",
+          "proc_kind": "Sub",
+          "visibility": "Public",
+          "params": [],
+          "span": {
+            "file": "modules/M_共通.bas",
+            "line": 11,
+            "col": 1
+          }
+        }
+      ],
+      "raw_source": "Attribute VB_Name = \"M_共通\"\nOption Compare Database\nOption Explicit\n\nDeclare PtrSafe Function GetTickCount Lib \"kernel32\" () As Long\n\nPublic Function 税込(ByVal 金額 As Currency) As Currency\n    税込 = 金額 * 1.1\nEnd Function\n\nPublic Sub Excel出力()\n    Dim xl As Object\n    Set xl = CreateObject(\"Excel.Application\")\n    xl.Workbooks.Open \"C:\\work\\out.xlsx\"\nEnd Sub\n"
+    },
+    {
+      "name": "Form_F_検索",
+      "kind": [
+        "FormModule",
+        "F_検索"
+      ],
+      "option_explicit": true,
+      "option_compare": "Database",
+      "declares": [],
+      "procs": [
+        {
+          "name": "cmd印刷_Click",
+          "proc_kind": "Sub",
+          "visibility": "Private",
+          "params": [],
+          "span": {
+            "file": "modules/Form_F_検索.cls",
+            "line": 4,
+            "col": 1
+          }
+        }
+      ],
+      "raw_source": "Option Compare Database\nOption Explicit\n\nPrivate Sub cmd印刷_Click()\n    DoCmd.OpenReport \"R_受注明細書\", acViewPreview\nEnd Sub\n"
+    },
+    {
+      "name": "Report_R_受注明細書",
+      "kind": [
+        "ReportModule",
+        "R_受注明細書"
+      ],
+      "option_explicit": true,
+      "option_compare": "Database",
+      "declares": [],
+      "procs": [
+        {
+          "name": "詳細_Format",
+          "proc_kind": "Sub",
+          "visibility": "Private",
+          "params": [
+            {
+              "name": "Cancel",
+              "type_name": "Integer",
+              "by_ref": true,
+              "optional": false,
+              "param_array": false
+            },
+            {
+              "name": "FormatCount",
+              "type_name": "Integer",
+              "by_ref": true,
+              "optional": false,
+              "param_array": false
+            }
+          ],
+          "span": {
+            "file": "modules/Report_R_受注明細書.cls",
+            "line": 4,
+            "col": 1
+          }
+        }
+      ],
+      "raw_source": "Option Compare Database\nOption Explicit\n\nPrivate Sub 詳細_Format(Cancel As Integer, FormatCount As Integer)\n    Me.商品名.ForeColor = IIf(Me.受注ID Mod 2 = 0, 0, 255)\nEnd Sub\n"
+    }
+  ]
+}

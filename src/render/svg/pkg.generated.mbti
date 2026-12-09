@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/render/svg"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/display",
+}
+
+// Values
+pub fn page_to_svg(@display.DisplayPage) -> String raise @common.IrError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

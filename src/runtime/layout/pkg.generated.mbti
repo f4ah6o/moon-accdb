@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/runtime/layout"
+
+import {
+  "f4ah6o/accdb/datasource",
+  "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/display",
+  "f4ah6o/accdb/ir/report",
+}
+
+// Values
+pub fn layout(@report.ReportIr, &@datasource.DataSource) -> @display.DisplayList raise @common.IrError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

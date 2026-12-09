@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/datasource"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn iso_to_serial(String) -> Double raise @common.IrError
+
+pub fn serial_to_iso(Double) -> String raise @common.IrError
+
+// Errors
+pub suberror DataError {
+  Sql(code~ : String, message~ : String)
+  Unsupported(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ColumnMeta {
+  name : String
+  declared_type : String?
+}
+
+pub(all) struct ExecResult {
+  rows_affected : Int64
+  last_insert_id : Int64?
+}
+
+pub(all) struct ResultSet {
+  columns : Array[ColumnMeta]
+  rows : Array[Array[Value]]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum SqlDialect {
+  Sqlite
+  Postgres
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Value {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Double(Double)
+  Currency(Int64)
+  Decimal(String)
+  Text(String)
+  Date(Double)
+  Blob(Bytes)
+  Guid(String)
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait DataSource {
+  fn dialect(Self) -> SqlDialect
+  fn query(Self, String, Array[Value]) -> ResultSet raise DataError
+  fn exec(Self, String, Array[Value]) -> ExecResult raise DataError
+  fn begin(Self) -> Unit raise DataError
+  fn commit(Self) -> Unit raise DataError
+  fn rollback(Self) -> Unit raise DataError
+}

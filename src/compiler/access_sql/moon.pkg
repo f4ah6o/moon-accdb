@@ -1,0 +1,9 @@
+warnings = "-result_error_return"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/query",
+  "f4ah6o/accdb/datasource",
+}
+
+supported_targets = "+js+wasm-gc+native"

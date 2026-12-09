@@ -1,0 +1,6 @@
+warnings = "-result_error_return"
+
+import {
+}
+
+supported_targets = "+js+wasm-gc+native"

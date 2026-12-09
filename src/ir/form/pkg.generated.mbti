@@ -1,0 +1,74 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/ir/form"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/expr",
+  "f4ah6o/accdb/ir/report",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct FormControlIr {
+  name : String
+  control_type : FormControlType
+  rect : @common.Rect
+  control_source : @expr.ExprText?
+  caption : String?
+  font : @common.FontSpec?
+  visible : Bool
+  enabled : Bool
+  events : Array[@report.EventBinding]
+  extra : Map[String, String]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum FormControlType {
+  Label
+  TextBox
+  CheckBox
+  ComboBox(row_source~ : String, bound_column~ : Int32, column_count~ : Int32)
+  ListBox(row_source~ : String, bound_column~ : Int32, column_count~ : Int32)
+  CommandButton
+  OptionGroup
+  SubForm(source_object~ : String, link_master~ : String, link_child~ : String)
+  TabControl
+  TabPage
+  Image
+  Line
+  Rectangle
+  Unknown(String)
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct FormIr {
+  ir_version : Int32
+  name : String
+  record_source : String
+  default_view : FormView
+  allow_edits : Bool
+  allow_additions : Bool
+  allow_deletions : Bool
+  width : @common.Pt
+  controls : Array[FormControlIr]
+  code_behind : String?
+  source : @common.SourceRef
+  extra : Map[String, String]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum FormView {
+  Single
+  Continuous
+  Datasheet
+}
+
+// Type aliases
+
+// Traits

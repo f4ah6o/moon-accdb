@@ -1,0 +1,299 @@
+{
+  "ir_version": 1,
+  "tables": [
+    {
+      "name": "T_顧客",
+      "columns": [
+        {
+          "name": "顧客ID",
+          "access_type": "AutoNumber",
+          "sqlite_type": "INTEGER PRIMARY KEY",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 0,
+          "extra": {}
+        },
+        {
+          "name": "顧客名",
+          "access_type": [
+            "Text",
+            {
+              "size": 50
+            }
+          ],
+          "sqlite_type": "TEXT",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 1,
+          "extra": {}
+        },
+        {
+          "name": "電話",
+          "access_type": [
+            "Text",
+            {
+              "size": 20
+            }
+          ],
+          "sqlite_type": "TEXT",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 2,
+          "extra": {}
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "columns": [
+            {
+              "column": "顧客ID",
+              "descending": false
+            }
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "T_商品",
+      "columns": [
+        {
+          "name": "商品ID",
+          "access_type": "AutoNumber",
+          "sqlite_type": "INTEGER PRIMARY KEY",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 0,
+          "extra": {}
+        },
+        {
+          "name": "商品名",
+          "access_type": [
+            "Text",
+            {
+              "size": 80
+            }
+          ],
+          "sqlite_type": "TEXT",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 1,
+          "extra": {}
+        },
+        {
+          "name": "単価",
+          "access_type": "Currency",
+          "sqlite_type": "INTEGER",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 2,
+          "extra": {},
+          "default_value": {
+            "raw": "0"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "columns": [
+            {
+              "column": "商品ID",
+              "descending": false
+            }
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "T_受注",
+      "columns": [
+        {
+          "name": "受注ID",
+          "access_type": "AutoNumber",
+          "sqlite_type": "INTEGER PRIMARY KEY",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 0,
+          "extra": {}
+        },
+        {
+          "name": "顧客ID",
+          "access_type": "Long",
+          "sqlite_type": "INTEGER",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 1,
+          "extra": {}
+        },
+        {
+          "name": "受注日",
+          "access_type": "DateTime",
+          "sqlite_type": "TEXT",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 2,
+          "extra": {},
+          "default_value": {
+            "raw": "Date()"
+          }
+        },
+        {
+          "name": "出荷済",
+          "access_type": "YesNo",
+          "sqlite_type": "INTEGER",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 3,
+          "extra": {}
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "columns": [
+            {
+              "column": "受注ID",
+              "descending": false
+            }
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "T_受注明細",
+      "columns": [
+        {
+          "name": "明細ID",
+          "access_type": "AutoNumber",
+          "sqlite_type": "INTEGER PRIMARY KEY",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 0,
+          "extra": {}
+        },
+        {
+          "name": "受注ID",
+          "access_type": "Long",
+          "sqlite_type": "INTEGER",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 1,
+          "extra": {}
+        },
+        {
+          "name": "商品ID",
+          "access_type": "Long",
+          "sqlite_type": "INTEGER",
+          "required": true,
+          "allow_zero_length": false,
+          "ordinal": 2,
+          "extra": {}
+        },
+        {
+          "name": "数量",
+          "access_type": "Integer",
+          "sqlite_type": "INTEGER",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 3,
+          "extra": {},
+          "default_value": {
+            "raw": "1"
+          }
+        },
+        {
+          "name": "金額",
+          "access_type": "Currency",
+          "sqlite_type": "INTEGER",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 4,
+          "extra": {}
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PrimaryKey",
+          "columns": [
+            {
+              "column": "明細ID",
+              "descending": false
+            }
+          ],
+          "primary": true,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "L_外部担当者",
+      "columns": [
+        {
+          "name": "担当ID",
+          "access_type": "Long",
+          "sqlite_type": "INTEGER",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 0,
+          "extra": {}
+        },
+        {
+          "name": "氏名",
+          "access_type": [
+            "Text",
+            {
+              "size": 40
+            }
+          ],
+          "sqlite_type": "TEXT",
+          "required": false,
+          "allow_zero_length": false,
+          "ordinal": 1,
+          "extra": {}
+        }
+      ],
+      "indexes": [],
+      "link": {
+        "connect": "ODBC;DSN=legacy_erp;UID=app;",
+        "source_table": "dbo.staff"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "name": "T_顧客T_受注",
+      "table": "T_顧客",
+      "foreign_table": "T_受注",
+      "fields": [
+        {
+          "field": "顧客ID",
+          "foreign_field": "顧客ID"
+        }
+      ],
+      "enforce": false,
+      "cascade_update": false,
+      "cascade_delete": false
+    },
+    {
+      "name": "T_受注T_受注明細",
+      "table": "T_受注",
+      "foreign_table": "T_受注明細",
+      "fields": [
+        {
+          "field": "受注ID",
+          "foreign_field": "受注ID"
+        }
+      ],
+      "enforce": true,
+      "cascade_update": false,
+      "cascade_delete": true
+    }
+  ]
+}

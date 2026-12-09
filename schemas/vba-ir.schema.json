@@ -1,0 +1,2710 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f4ah6o/moon-accdb/schemas/vba-ir.schema.json",
+  "title": "VbaIr",
+  "$ref": "#/$defs/VbaIr",
+  "$defs": {
+    "Pt": {
+      "type": "number"
+    },
+    "Rect": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/Pt"
+        },
+        "top": {
+          "$ref": "#/$defs/Pt"
+        },
+        "width": {
+          "$ref": "#/$defs/Pt"
+        },
+        "height": {
+          "$ref": "#/$defs/Pt"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "top",
+        "width",
+        "height"
+      ]
+    },
+    "Color": {
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "g": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "r",
+        "g",
+        "b"
+      ]
+    },
+    "FontSpec": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "size_pt": {
+          "type": "number"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "size_pt",
+        "weight",
+        "italic",
+        "underline"
+      ]
+    },
+    "SourceRef": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "col": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "line",
+        "col"
+      ]
+    },
+    "ObjectKind": {
+      "enum": [
+        "Table",
+        "Query",
+        "Form",
+        "Report",
+        "Module",
+        "Macro"
+      ]
+    },
+    "ObjectRef": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ObjectKind"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ]
+    },
+    "Literal": {
+      "oneOf": [
+        {
+          "const": "Null"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Bool"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Int"
+            },
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+$"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Double"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Currency"
+            },
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+$"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Text"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Date"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "Expr": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Lit"
+            },
+            {
+              "$ref": "#/$defs/Literal"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Ident"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "BangRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Call"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Expr"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "args"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Unary"
+            },
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "op"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Binary"
+            },
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "op"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Param"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "ExprText": {
+      "type": "object",
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "ast": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "raw"
+      ]
+    },
+    "AccessType": {
+      "oneOf": [
+        {
+          "const": "Memo"
+        },
+        {
+          "const": "Byte"
+        },
+        {
+          "const": "Integer"
+        },
+        {
+          "const": "Long"
+        },
+        {
+          "const": "Single"
+        },
+        {
+          "const": "Double"
+        },
+        {
+          "const": "Currency"
+        },
+        {
+          "const": "DateTime"
+        },
+        {
+          "const": "YesNo"
+        },
+        {
+          "const": "AutoNumber"
+        },
+        {
+          "const": "Guid"
+        },
+        {
+          "const": "OleObject"
+        },
+        {
+          "const": "Attachment"
+        },
+        {
+          "const": "Hyperlink"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "size": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "size"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Decimal"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "precision": {
+                  "type": "integer"
+                },
+                "scale": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "precision",
+                "scale"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Calculated"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "expr": {
+                  "$ref": "#/$defs/ExprText"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "expr"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "MultiValue"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "of": {
+                  "$ref": "#/$defs/AccessType"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "of"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "ColumnDef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "access_type": {
+          "$ref": "#/$defs/AccessType"
+        },
+        "sqlite_type": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "allow_zero_length": {
+          "type": "boolean"
+        },
+        "default_value": {
+          "$ref": "#/$defs/ExprText"
+        },
+        "validation_rule": {
+          "$ref": "#/$defs/ExprText"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "access_type",
+        "sqlite_type",
+        "required",
+        "allow_zero_length",
+        "ordinal",
+        "extra"
+      ]
+    },
+    "IndexColumn": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "string"
+        },
+        "descending": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "column",
+        "descending"
+      ]
+    },
+    "IndexDef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IndexColumn"
+          }
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "unique": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "columns",
+        "primary",
+        "unique"
+      ]
+    },
+    "FieldPair": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "foreign_field": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "foreign_field"
+      ]
+    },
+    "RelationDef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "table": {
+          "type": "string"
+        },
+        "foreign_table": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldPair"
+          }
+        },
+        "enforce": {
+          "type": "boolean"
+        },
+        "cascade_update": {
+          "type": "boolean"
+        },
+        "cascade_delete": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "table",
+        "foreign_table",
+        "fields",
+        "enforce",
+        "cascade_update",
+        "cascade_delete"
+      ]
+    },
+    "LinkInfo": {
+      "type": "object",
+      "properties": {
+        "connect": {
+          "type": "string"
+        },
+        "source_table": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "connect",
+        "source_table"
+      ]
+    },
+    "TableDef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ColumnDef"
+          }
+        },
+        "indexes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IndexDef"
+          }
+        },
+        "link": {
+          "$ref": "#/$defs/LinkInfo"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "columns",
+        "indexes"
+      ]
+    },
+    "SchemaIr": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TableDef"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationDef"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "tables",
+        "relations"
+      ]
+    },
+    "QueryKind": {
+      "enum": [
+        "Select",
+        "Union",
+        "Crosstab",
+        "Append",
+        "Update",
+        "Delete",
+        "MakeTable",
+        "PassThrough",
+        "Ddl"
+      ]
+    },
+    "ParamSource": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "FormRef"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "path"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Declared"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "prompt"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Prompt"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "prompt"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "QueryParam": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/ParamSource"
+        },
+        "access_type": {
+          "$ref": "#/$defs/AccessType"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "placeholder",
+        "source"
+      ]
+    },
+    "CrosstabIr": {
+      "type": "object",
+      "properties": {
+        "row_headers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExprText"
+          }
+        },
+        "column_header": {
+          "$ref": "#/$defs/ExprText"
+        },
+        "value": {
+          "$ref": "#/$defs/ExprText"
+        },
+        "aggregate": {
+          "type": "string"
+        },
+        "fixed_columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "row_headers",
+        "column_header",
+        "value",
+        "aggregate"
+      ]
+    },
+    "CompileStatus": {
+      "oneOf": [
+        {
+          "const": "Compiled"
+        },
+        {
+          "const": "Pending"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Unsupported"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "features"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "QueryIr": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/QueryKind"
+        },
+        "raw_sql": {
+          "type": "string"
+        },
+        "sqlite_sql": {
+          "type": "string"
+        },
+        "postgres_sql": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QueryParam"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectRef"
+          }
+        },
+        "functions_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "crosstab": {
+          "$ref": "#/$defs/CrosstabIr"
+        },
+        "status": {
+          "$ref": "#/$defs/CompileStatus"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "name",
+        "kind",
+        "raw_sql",
+        "params",
+        "dependencies",
+        "functions_used",
+        "status"
+      ]
+    },
+    "SectionKind": {
+      "oneOf": [
+        {
+          "const": "ReportHeader"
+        },
+        {
+          "const": "PageHeader"
+        },
+        {
+          "const": "Detail"
+        },
+        {
+          "const": "PageFooter"
+        },
+        {
+          "const": "ReportFooter"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "GroupHeader"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "level"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "GroupFooter"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "level"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "Handler": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "VbaProc"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "module_name": {
+                  "type": "string"
+                },
+                "proc_name": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "module_name",
+                "proc_name"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Expr"
+            },
+            {
+              "$ref": "#/$defs/ExprText"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Macro"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "EventBinding": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "handler": {
+          "$ref": "#/$defs/Handler"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "handler"
+      ]
+    },
+    "BorderSpec": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string"
+        },
+        "width": {
+          "$ref": "#/$defs/Pt"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "style",
+        "width"
+      ]
+    },
+    "SectionIr": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/SectionKind"
+        },
+        "name": {
+          "type": "string"
+        },
+        "height": {
+          "$ref": "#/$defs/Pt"
+        },
+        "can_grow": {
+          "type": "boolean"
+        },
+        "can_shrink": {
+          "type": "boolean"
+        },
+        "force_new_page": {
+          "type": "string"
+        },
+        "keep_together": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "back_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventBinding"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name",
+        "height",
+        "can_grow",
+        "can_shrink",
+        "force_new_page",
+        "keep_together",
+        "visible",
+        "events",
+        "extra"
+      ]
+    },
+    "GroupIr": {
+      "type": "object",
+      "properties": {
+        "expr": {
+          "$ref": "#/$defs/ExprText"
+        },
+        "descending": {
+          "type": "boolean"
+        },
+        "group_on": {
+          "type": "string"
+        },
+        "interval": {
+          "type": "integer"
+        },
+        "has_header": {
+          "type": "boolean"
+        },
+        "has_footer": {
+          "type": "boolean"
+        },
+        "keep_together": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "expr",
+        "descending",
+        "group_on",
+        "interval",
+        "has_header",
+        "has_footer",
+        "keep_together"
+      ]
+    },
+    "ControlType": {
+      "oneOf": [
+        {
+          "const": "Label"
+        },
+        {
+          "const": "TextBox"
+        },
+        {
+          "const": "Line"
+        },
+        {
+          "const": "Rectangle"
+        },
+        {
+          "const": "Image"
+        },
+        {
+          "const": "CheckBox"
+        },
+        {
+          "const": "SubReport"
+        },
+        {
+          "const": "PageBreak"
+        },
+        {
+          "const": "BoundObjectFrame"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Unknown"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "ControlIr": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "control_type": {
+          "$ref": "#/$defs/ControlType"
+        },
+        "section": {
+          "type": "string"
+        },
+        "rect": {
+          "$ref": "#/$defs/Rect"
+        },
+        "control_source": {
+          "$ref": "#/$defs/ExprText"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "decimal_places": {
+          "type": "integer"
+        },
+        "font": {
+          "$ref": "#/$defs/FontSpec"
+        },
+        "fore_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "back_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "text_align": {
+          "type": "string"
+        },
+        "border": {
+          "$ref": "#/$defs/BorderSpec"
+        },
+        "can_grow": {
+          "type": "boolean"
+        },
+        "can_shrink": {
+          "type": "boolean"
+        },
+        "running_sum": {
+          "type": "string"
+        },
+        "hide_duplicates": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventBinding"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "control_type",
+        "section",
+        "rect",
+        "can_grow",
+        "can_shrink",
+        "running_sum",
+        "hide_duplicates",
+        "visible",
+        "events",
+        "extra"
+      ]
+    },
+    "PageSpec": {
+      "type": "object",
+      "properties": {
+        "width_mm": {
+          "type": "number"
+        },
+        "height_mm": {
+          "type": "number"
+        },
+        "orientation": {
+          "type": "string"
+        },
+        "margin_top_mm": {
+          "type": "number"
+        },
+        "margin_right_mm": {
+          "type": "number"
+        },
+        "margin_bottom_mm": {
+          "type": "number"
+        },
+        "margin_left_mm": {
+          "type": "number"
+        },
+        "body_width": {
+          "$ref": "#/$defs/Pt"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "width_mm",
+        "height_mm",
+        "orientation",
+        "margin_top_mm",
+        "margin_right_mm",
+        "margin_bottom_mm",
+        "margin_left_mm",
+        "body_width"
+      ]
+    },
+    "ReportIr": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "page_mm": {
+          "$ref": "#/$defs/PageSpec"
+        },
+        "record_source": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GroupIr"
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SectionIr"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ControlIr"
+          }
+        },
+        "code_behind": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "name",
+        "page_mm",
+        "record_source",
+        "groups",
+        "sections",
+        "controls",
+        "source",
+        "extra"
+      ]
+    },
+    "FormView": {
+      "enum": [
+        "Single",
+        "Continuous",
+        "Datasheet"
+      ]
+    },
+    "FormControlType": {
+      "oneOf": [
+        {
+          "const": "Label"
+        },
+        {
+          "const": "TextBox"
+        },
+        {
+          "const": "CheckBox"
+        },
+        {
+          "const": "CommandButton"
+        },
+        {
+          "const": "OptionGroup"
+        },
+        {
+          "const": "TabControl"
+        },
+        {
+          "const": "TabPage"
+        },
+        {
+          "const": "Image"
+        },
+        {
+          "const": "Line"
+        },
+        {
+          "const": "Rectangle"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ComboBox"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "row_source": {
+                  "type": "string"
+                },
+                "bound_column": {
+                  "type": "integer"
+                },
+                "column_count": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "row_source",
+                "bound_column",
+                "column_count"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ListBox"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "row_source": {
+                  "type": "string"
+                },
+                "bound_column": {
+                  "type": "integer"
+                },
+                "column_count": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "row_source",
+                "bound_column",
+                "column_count"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "SubForm"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "source_object": {
+                  "type": "string"
+                },
+                "link_master": {
+                  "type": "string"
+                },
+                "link_child": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "source_object",
+                "link_master",
+                "link_child"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Unknown"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "FormControlIr": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "control_type": {
+          "$ref": "#/$defs/FormControlType"
+        },
+        "rect": {
+          "$ref": "#/$defs/Rect"
+        },
+        "control_source": {
+          "$ref": "#/$defs/ExprText"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "font": {
+          "$ref": "#/$defs/FontSpec"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventBinding"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "control_type",
+        "rect",
+        "visible",
+        "enabled",
+        "events",
+        "extra"
+      ]
+    },
+    "FormIr": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "record_source": {
+          "type": "string"
+        },
+        "default_view": {
+          "$ref": "#/$defs/FormView"
+        },
+        "allow_edits": {
+          "type": "boolean"
+        },
+        "allow_additions": {
+          "type": "boolean"
+        },
+        "allow_deletions": {
+          "type": "boolean"
+        },
+        "width": {
+          "$ref": "#/$defs/Pt"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FormControlIr"
+          }
+        },
+        "code_behind": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "name",
+        "record_source",
+        "default_view",
+        "allow_edits",
+        "allow_additions",
+        "allow_deletions",
+        "width",
+        "controls",
+        "source",
+        "extra"
+      ]
+    },
+    "ModuleKind": {
+      "oneOf": [
+        {
+          "const": "Standard"
+        },
+        {
+          "const": "Class"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "FormModule"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ReportModule"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "ParamIr": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type_name": {
+          "type": "string"
+        },
+        "by_ref": {
+          "type": "boolean"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "default_value": {
+          "type": "string"
+        },
+        "param_array": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "by_ref",
+        "optional",
+        "param_array"
+      ]
+    },
+    "DeclareIr": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "library": {
+          "type": "string"
+        },
+        "alias_name": {
+          "type": "string"
+        },
+        "raw": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "library",
+        "raw"
+      ]
+    },
+    "ProcIr": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "proc_kind": {
+          "type": "string"
+        },
+        "visibility": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParamIr"
+          }
+        },
+        "return_type": {
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "body": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "proc_kind",
+        "visibility",
+        "params",
+        "span"
+      ]
+    },
+    "VbaModuleIr": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ModuleKind"
+        },
+        "option_explicit": {
+          "type": "boolean"
+        },
+        "option_compare": {
+          "type": "string"
+        },
+        "declares": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DeclareIr"
+          }
+        },
+        "procs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProcIr"
+          }
+        },
+        "raw_source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "option_explicit",
+        "option_compare",
+        "declares",
+        "procs",
+        "raw_source"
+      ]
+    },
+    "VbaIr": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VbaModuleIr"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "modules"
+      ]
+    },
+    "ExportedFn": {
+      "type": "object",
+      "properties": {
+        "module_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParamIr"
+          }
+        },
+        "return_type": {
+          "type": "string"
+        },
+        "callable_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "module_name",
+        "name",
+        "params",
+        "callable_from"
+      ]
+    },
+    "VbaExports": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportedFn"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "functions"
+      ]
+    },
+    "Severity": {
+      "enum": [
+        "Info",
+        "Warning",
+        "Blocker"
+      ]
+    },
+    "Finding": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "object": {
+          "$ref": "#/$defs/ObjectRef"
+        },
+        "at": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "message": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "severity",
+        "object",
+        "message",
+        "evidence"
+      ]
+    },
+    "LineageEdge": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/ObjectRef"
+        },
+        "to": {
+          "$ref": "#/$defs/ObjectRef"
+        },
+        "via": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "via"
+      ]
+    },
+    "AuditSummary": {
+      "type": "object",
+      "properties": {
+        "tables": {
+          "type": "integer"
+        },
+        "queries": {
+          "type": "integer"
+        },
+        "forms": {
+          "type": "integer"
+        },
+        "reports": {
+          "type": "integer"
+        },
+        "modules": {
+          "type": "integer"
+        },
+        "info": {
+          "type": "integer"
+        },
+        "warnings": {
+          "type": "integer"
+        },
+        "blockers": {
+          "type": "integer"
+        },
+        "difficulty_score": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tables",
+        "queries",
+        "forms",
+        "reports",
+        "modules",
+        "info",
+        "warnings",
+        "blockers",
+        "difficulty_score"
+      ]
+    },
+    "AuditReport": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/$defs/AuditSummary"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        },
+        "unused_objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectRef"
+          }
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LineageEdge"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "source_name",
+        "summary",
+        "findings",
+        "unused_objects",
+        "lineage"
+      ]
+    },
+    "DrawCommand": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "rect": {
+                  "$ref": "#/$defs/Rect"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "font": {
+                  "$ref": "#/$defs/FontSpec"
+                },
+                "color": {
+                  "$ref": "#/$defs/Color"
+                },
+                "align": {
+                  "type": "string"
+                },
+                "valign": {
+                  "type": "string"
+                },
+                "clip": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "rect",
+                "text",
+                "font",
+                "color",
+                "align",
+                "valign",
+                "clip"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Line"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "x1": {
+                  "$ref": "#/$defs/Pt"
+                },
+                "y1": {
+                  "$ref": "#/$defs/Pt"
+                },
+                "x2": {
+                  "$ref": "#/$defs/Pt"
+                },
+                "y2": {
+                  "$ref": "#/$defs/Pt"
+                },
+                "width": {
+                  "$ref": "#/$defs/Pt"
+                },
+                "color": {
+                  "$ref": "#/$defs/Color"
+                },
+                "dash": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "x1",
+                "y1",
+                "x2",
+                "y2",
+                "width",
+                "color",
+                "dash"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Rect"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "rect": {
+                  "$ref": "#/$defs/Rect"
+                },
+                "fill": {
+                  "$ref": "#/$defs/Color"
+                },
+                "stroke": {
+                  "$ref": "#/$defs/Color"
+                },
+                "stroke_width": {
+                  "$ref": "#/$defs/Pt"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "rect",
+                "stroke_width"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Image"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "rect": {
+                  "$ref": "#/$defs/Rect"
+                },
+                "asset": {
+                  "type": "string"
+                },
+                "fit": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "rect",
+                "asset",
+                "fit"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "DisplayPage": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "width": {
+          "$ref": "#/$defs/Pt"
+        },
+        "height": {
+          "$ref": "#/$defs/Pt"
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DrawCommand"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "width",
+        "height",
+        "commands"
+      ]
+    },
+    "DisplayList": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": 1
+        },
+        "report": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DisplayPage"
+          }
+        },
+        "fonts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "report",
+        "pages",
+        "fonts"
+      ]
+    },
+    "DataSourceConfig": {
+      "oneOf": [
+        {
+          "const": "Memory"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "SqliteOpfs"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "db_path": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "db_path"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "RemoteSql"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                },
+                "dialect": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "endpoint",
+                "dialect"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "SourceInfo": {
+      "type": "object",
+      "properties": {
+        "accdb_file": {
+          "type": "string"
+        },
+        "extractor": {
+          "type": "string"
+        },
+        "extractor_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "accdb_file",
+        "extractor",
+        "extractor_version"
+      ]
+    },
+    "StartupObject": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ObjectKind"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ]
+    },
+    "Manifest": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "baccdb"
+        },
+        "format_version": {
+          "const": 1
+        },
+        "app_name": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceInfo"
+        },
+        "startup": {
+          "$ref": "#/$defs/StartupObject"
+        },
+        "datasource": {
+          "$ref": "#/$defs/DataSourceConfig"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectRef"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "format_version",
+        "app_name",
+        "source",
+        "datasource",
+        "objects",
+        "assets"
+      ]
+    },
+    "ToWorker": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "OpenPackage"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "url"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "RunReport"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "args"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "OpenForm"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Resume"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "call_id": {
+                  "type": "integer"
+                },
+                "value": {}
+              },
+              "additionalProperties": false,
+              "required": [
+                "call_id",
+                "value"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Cancel"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "call_id": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "call_id"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "FromWorker": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Ready"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "manifest": {}
+              },
+              "additionalProperties": false,
+              "required": [
+                "manifest"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ReportPages"
+            },
+            {
+              "$ref": "#/$defs/DisplayList"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "HostCall"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "call_id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "payload": {}
+              },
+              "additionalProperties": false,
+              "required": [
+                "call_id",
+                "kind",
+                "payload"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "Error"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    }
+  }
+}

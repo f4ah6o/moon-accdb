@@ -1,0 +1,138 @@
+{
+  "ir_version": 1,
+  "source_name": "sample_orders.accdb",
+  "summary": {
+    "tables": 5,
+    "queries": 2,
+    "forms": 1,
+    "reports": 1,
+    "modules": 3,
+    "info": 0,
+    "warnings": 1,
+    "blockers": 3,
+    "difficulty_score": 43
+  },
+  "findings": [
+    {
+      "rule": "vba.com.create_object",
+      "severity": "Blocker",
+      "object": {
+        "kind": "Module",
+        "name": "M_共通"
+      },
+      "at": {
+        "file": "modules/M_共通.bas",
+        "line": 13,
+        "col": 10
+      },
+      "message": "CreateObject of a COM server cannot run in the browser",
+      "evidence": "Set xl = CreateObject(\"Excel.Application\")",
+      "suggestion": "Replace with a CSV/XLSX download hook"
+    },
+    {
+      "rule": "vba.win32.declare",
+      "severity": "Blocker",
+      "object": {
+        "kind": "Module",
+        "name": "M_共通"
+      },
+      "at": {
+        "file": "modules/M_共通.bas",
+        "line": 5,
+        "col": 1
+      },
+      "message": "Win32 API declaration is not portable",
+      "evidence": "Declare PtrSafe Function GetTickCount Lib \"kernel32\" () As Long"
+    },
+    {
+      "rule": "path.local_absolute",
+      "severity": "Warning",
+      "object": {
+        "kind": "Module",
+        "name": "M_共通"
+      },
+      "at": {
+        "file": "modules/M_共通.bas",
+        "line": 14,
+        "col": 23
+      },
+      "message": "Hard-coded local path",
+      "evidence": "C:\\work\\out.xlsx",
+      "suggestion": "Use a download or a configurable storage location"
+    },
+    {
+      "rule": "schema.linked_table",
+      "severity": "Blocker",
+      "object": {
+        "kind": "Table",
+        "name": "L_外部担当者"
+      },
+      "message": "Linked ODBC table needs an external DataSource adapter",
+      "evidence": "ODBC;DSN=legacy_erp;UID=app;",
+      "suggestion": "Map to the merged SQLite or a RemoteSqlAdapter"
+    }
+  ],
+  "unused_objects": [
+    {
+      "kind": "Query",
+      "name": "Q_月別集計"
+    }
+  ],
+  "lineage": [
+    {
+      "from": {
+        "kind": "Query",
+        "name": "Q_受注明細"
+      },
+      "to": {
+        "kind": "Table",
+        "name": "T_受注"
+      },
+      "via": "sql"
+    },
+    {
+      "from": {
+        "kind": "Query",
+        "name": "Q_受注明細"
+      },
+      "to": {
+        "kind": "Form",
+        "name": "F_検索"
+      },
+      "via": "sql"
+    },
+    {
+      "from": {
+        "kind": "Report",
+        "name": "R_受注明細書"
+      },
+      "to": {
+        "kind": "Query",
+        "name": "Q_受注明細"
+      },
+      "via": "record_source"
+    },
+    {
+      "from": {
+        "kind": "Report",
+        "name": "R_受注明細書"
+      },
+      "to": {
+        "kind": "Module",
+        "name": "M_共通"
+      },
+      "via": "call"
+    },
+    {
+      "from": {
+        "kind": "Form",
+        "name": "F_検索"
+      },
+      "to": {
+        "kind": "Report",
+        "name": "R_受注明細書"
+      },
+      "via": "event"
+    }
+  ]
+}

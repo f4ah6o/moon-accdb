@@ -1,0 +1,85 @@
+Version =21
+VersionRequired =20
+Begin Report
+    DividingLines = NotDefault
+    Width =10206
+    RecordSource ="Q_受注明細"
+    Caption ="受注明細書"
+    OnOpen ="[Event Procedure]"
+    Begin
+        Begin PageHeader
+            Height =720
+            Name ="ページヘッダー"
+            Begin
+                Begin Label
+                    Left =0
+                    Top =120
+                    Width =3000
+                    Height =360
+                    FontSize =14
+                    FontName ="MS Pゴシック"
+                    Name ="タイトル"
+                    Caption ="受注明細書"
+                End
+                Begin Label
+                    Left =5400
+                    Top =360
+                    Width =1440
+                    Height =300
+                    Name ="商品名ラベル"
+                    Caption ="商品名"
+                End
+            End
+        End
+        Begin Section
+            Height =420
+            Name ="詳細"
+            OnFormat ="[Event Procedure]"
+            Begin
+                Begin TextBox
+                    Left =0
+                    Top =60
+                    Width =1440
+                    Height =300
+                    Name ="受注ID"
+                    ControlSource ="受注ID"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    Left =5400
+                    Top =60
+                    Width =2880
+                    Height =300
+                    Name ="商品名"
+                    ControlSource ="商品名"
+                End
+                Begin TextBox
+                    Left =8400
+                    Top =60
+                    Width =1800
+                    Height =300
+                    Name ="税込金額"
+                    ControlSource ="=税込([金額])"
+                    Format ="#,##0"
+                    TextAlign =3
+                End
+            End
+        End
+        Begin PageFooter
+            Height =420
+            Name ="ページフッター"
+            Begin
+                Begin TextBox
+                    Left =4400
+                    Top =60
+                    Width =1440
+                    Height =300
+                    Name ="ページ"
+                    ControlSource ="=[Page] & ""/"" & [Pages]"
+                    TextAlign =2
+                End
+            End
+        End
+    End
+    CodeBehindForm
+End

@@ -1,0 +1,33 @@
+Version =21
+VersionRequired =20
+Begin Form
+    RecordSelectors = NotDefault
+    Width =7200
+    Caption ="受注検索"
+    Begin
+        Begin Section
+            Height =2400
+            Name ="詳細"
+            Begin
+                Begin TextBox
+                    Left =1800
+                    Top =240
+                    Width =2400
+                    Height =300
+                    Name ="txt開始日"
+                    Format ="Short Date"
+                End
+                Begin CommandButton
+                    Left =4500
+                    Top =240
+                    Width =1800
+                    Height =420
+                    Name ="cmd印刷"
+                    Caption ="印刷"
+                    OnClick ="[Event Procedure]"
+                End
+            End
+        End
+    End
+    CodeBehindForm
+End

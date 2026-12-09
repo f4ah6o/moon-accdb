@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/ir/display"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct DisplayList {
+  ir_version : Int32
+  report : String
+  pages : Array[DisplayPage]
+  fonts : Array[String]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct DisplayPage {
+  number : Int32
+  width : @common.Pt
+  height : @common.Pt
+  commands : Array[DrawCommand]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum DrawCommand {
+  Text(rect~ : @common.Rect, text~ : String, font~ : @common.FontSpec, color~ : @common.Color, align~ : String, valign~ : String, clip~ : Bool)
+  Line(x1~ : @common.Pt, y1~ : @common.Pt, x2~ : @common.Pt, y2~ : @common.Pt, width~ : @common.Pt, color~ : @common.Color, dash~ : Array[Double])
+  Rect(rect~ : @common.Rect, fill~ : @common.Color?, stroke~ : @common.Color?, stroke_width~ : @common.Pt)
+  Image(rect~ : @common.Rect, asset~ : String, fit~ : String)
+}
+
+// Type aliases
+
+// Traits

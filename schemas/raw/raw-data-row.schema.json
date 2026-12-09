@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f4ah6o/moon-accdb/schemas/raw/raw-data-row.schema.json",
+  "title": "raw_dump/data/*.jsonl (one row per line)",
+  "type": "object",
+  "description": "Column name -> value. Currency is a decimal string with 4 fractional digits, dates are ISO-8601 local strings, Yes/No is a JSON boolean, Null is null."
+}

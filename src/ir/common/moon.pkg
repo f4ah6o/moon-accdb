@@ -1,0 +1,7 @@
+warnings = "-result_error_return"
+
+import {
+  "moonbitlang/core/json",
+}
+
+supported_targets = "+js+wasm-gc+native"

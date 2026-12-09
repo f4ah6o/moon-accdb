@@ -1,0 +1,209 @@
+{
+  "ir_version": 1,
+  "name": "R_受注明細書",
+  "page_mm": {
+    "width_mm": 210.0,
+    "height_mm": 297.0,
+    "orientation": "Portrait",
+    "margin_top_mm": 10.0,
+    "margin_right_mm": 10.0,
+    "margin_bottom_mm": 10.0,
+    "margin_left_mm": 10.0,
+    "body_width": 510.3
+  },
+  "record_source": "Q_受注明細",
+  "groups": [],
+  "sections": [
+    {
+      "kind": "PageHeader",
+      "name": "ページヘッダー",
+      "height": 36.0,
+      "can_grow": false,
+      "can_shrink": false,
+      "force_new_page": "None",
+      "keep_together": false,
+      "visible": true,
+      "events": [],
+      "extra": {}
+    },
+    {
+      "kind": "Detail",
+      "name": "詳細",
+      "height": 21.0,
+      "can_grow": false,
+      "can_shrink": false,
+      "force_new_page": "None",
+      "keep_together": false,
+      "visible": true,
+      "events": [
+        {
+          "event": "OnFormat",
+          "handler": [
+            "VbaProc",
+            {
+              "module_name": "Report_R_受注明細書",
+              "proc_name": "詳細_Format"
+            }
+          ]
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "kind": "PageFooter",
+      "name": "ページフッター",
+      "height": 21.0,
+      "can_grow": false,
+      "can_shrink": false,
+      "force_new_page": "None",
+      "keep_together": false,
+      "visible": true,
+      "events": [],
+      "extra": {}
+    }
+  ],
+  "controls": [
+    {
+      "name": "タイトル",
+      "control_type": "Label",
+      "section": "ページヘッダー",
+      "rect": {
+        "left": 0.0,
+        "top": 6.0,
+        "width": 150.0,
+        "height": 18.0
+      },
+      "can_grow": false,
+      "can_shrink": false,
+      "running_sum": "None",
+      "hide_duplicates": false,
+      "visible": true,
+      "events": [],
+      "extra": {},
+      "caption": "受注明細書",
+      "font": {
+        "family": "MS Pゴシック",
+        "size_pt": 14.0,
+        "weight": 400,
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "name": "商品名ラベル",
+      "control_type": "Label",
+      "section": "ページヘッダー",
+      "rect": {
+        "left": 270.0,
+        "top": 18.0,
+        "width": 72.0,
+        "height": 15.0
+      },
+      "can_grow": false,
+      "can_shrink": false,
+      "running_sum": "None",
+      "hide_duplicates": false,
+      "visible": true,
+      "events": [],
+      "extra": {},
+      "caption": "商品名"
+    },
+    {
+      "name": "受注ID",
+      "control_type": "TextBox",
+      "section": "詳細",
+      "rect": {
+        "left": 0.0,
+        "top": 3.0,
+        "width": 72.0,
+        "height": 15.0
+      },
+      "can_grow": false,
+      "can_shrink": false,
+      "running_sum": "None",
+      "hide_duplicates": false,
+      "visible": true,
+      "events": [],
+      "extra": {},
+      "control_source": {
+        "raw": "受注ID"
+      }
+    },
+    {
+      "name": "商品名",
+      "control_type": "TextBox",
+      "section": "詳細",
+      "rect": {
+        "left": 270.0,
+        "top": 3.0,
+        "width": 144.0,
+        "height": 15.0
+      },
+      "can_grow": true,
+      "can_shrink": false,
+      "running_sum": "None",
+      "hide_duplicates": false,
+      "visible": true,
+      "events": [],
+      "extra": {},
+      "control_source": {
+        "raw": "商品名"
+      }
+    },
+    {
+      "name": "税込金額",
+      "control_type": "TextBox",
+      "section": "詳細",
+      "rect": {
+        "left": 420.0,
+        "top": 3.0,
+        "width": 90.0,
+        "height": 15.0
+      },
+      "can_grow": false,
+      "can_shrink": false,
+      "running_sum": "None",
+      "hide_duplicates": false,
+      "visible": true,
+      "events": [],
+      "extra": {},
+      "control_source": {
+        "raw": "=税込([金額])"
+      },
+      "format": "#,##0",
+      "text_align": "Right"
+    },
+    {
+      "name": "ページ",
+      "control_type": "TextBox",
+      "section": "ページフッター",
+      "rect": {
+        "left": 220.0,
+        "top": 3.0,
+        "width": 72.0,
+        "height": 15.0
+      },
+      "can_grow": false,
+      "can_shrink": false,
+      "running_sum": "None",
+      "hide_duplicates": false,
+      "visible": true,
+      "events": [],
+      "extra": {},
+      "control_source": {
+        "raw": "=[Page] & \"/\" & [Pages]"
+      },
+      "text_align": "Center"
+    }
+  ],
+  "code_behind": "Report_R_受注明細書",
+  "source": {
+    "file": "reports/R_受注明細書.txt",
+    "line": 3,
+    "col": 1
+  },
+  "extra": {
+    "DividingLines": "NotDefault",
+    "Caption": "受注明細書"
+  }
+}

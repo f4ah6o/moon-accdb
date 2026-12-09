@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/compiler/access_sql"
+
+import {
+  "f4ah6o/accdb/datasource",
+  "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/query",
+}
+
+// Values
+pub fn compile(String, name~ : String, dialect~ : @datasource.SqlDialect) -> @query.QueryIr raise @common.IrError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

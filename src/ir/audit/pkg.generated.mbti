@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/ir/audit"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct AuditReport {
+  ir_version : Int32
+  source_name : String
+  summary : AuditSummary
+  findings : Array[Finding]
+  unused_objects : Array[@common.ObjectRef]
+  lineage : Array[LineageEdge]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct AuditSummary {
+  tables : Int32
+  queries : Int32
+  forms : Int32
+  reports : Int32
+  modules : Int32
+  info : Int32
+  warnings : Int32
+  blockers : Int32
+  difficulty_score : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Finding {
+  rule : String
+  severity : Severity
+  object : @common.ObjectRef
+  at : @common.SourceRef?
+  message : String
+  evidence : String
+  suggestion : String?
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct LineageEdge {
+  from : @common.ObjectRef
+  to : @common.ObjectRef
+  via : String
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Severity {
+  Info
+  Warning
+  Blocker
+}
+
+// Type aliases
+
+// Traits
