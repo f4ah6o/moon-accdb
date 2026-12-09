@@ -22,7 +22,7 @@ const allowed = {
   "ir/audit": ["ir/common"],
   "ir/display": ["ir/common"],
   "ir/protocol": ["ir/common", "ir/display"],
-  "baccdb": ["ir/common"],
+  "baccdb": ["ir/common", "ir/schema", "ir/query", "ir/report", "ir/form", "ir/vba"],
   "datasource": ["ir/common"],
 };
 const prefix = "f4ah6o/accdb/";

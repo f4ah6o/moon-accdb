@@ -1,0 +1,207 @@
+Version =21
+VersionRequired =20
+Begin Report
+    Width =10206
+    RecordSource ="Q_受注明細"
+    Caption ="受注明細一覧"
+    Begin
+        Begin PageHeader
+            Height =1080
+            Name ="ページヘッダー"
+            Begin
+                Begin Label
+                    Left =0
+                    Top =80
+                    Width =4200
+                    Height =400
+                    FontSize =16
+                    FontWeight =700
+                    FontName ="MS Pゴシック"
+                    Name ="タイトル"
+                    Caption ="受注明細一覧表"
+                End
+                Begin Label
+                    Left =0
+                    Top =640
+                    Width =900
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    FontName ="MS Pゴシック"
+                    Name ="見出し受注ID"
+                    Caption ="受注ID"
+                End
+                Begin Label
+                    Left =1000
+                    Top =640
+                    Width =2000
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    FontName ="MS Pゴシック"
+                    Name ="見出し顧客名"
+                    Caption ="顧客名"
+                End
+                Begin Label
+                    Left =3100
+                    Top =640
+                    Width =3000
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    FontName ="MS Pゴシック"
+                    Name ="見出し商品名"
+                    Caption ="商品名"
+                End
+                Begin Label
+                    Left =6200
+                    Top =640
+                    Width =1000
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    FontName ="MS Pゴシック"
+                    Name ="見出し数量"
+                    Caption ="数量"
+                    TextAlign =3
+                End
+                Begin Label
+                    Left =7400
+                    Top =640
+                    Width =1600
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    FontName ="MS Pゴシック"
+                    Name ="見出し金額"
+                    Caption ="金額"
+                    TextAlign =3
+                End
+                Begin Label
+                    Left =9200
+                    Top =640
+                    Width =1000
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    FontName ="MS Pゴシック"
+                    Name ="見出し状態"
+                    Caption ="出荷"
+                    TextAlign =2
+                End
+                Begin Line
+                    Left =0
+                    Top =1020
+                    Width =10206
+                    Height =0
+                    BorderWidth =1
+                    Name ="ヘッダー罫線"
+                End
+            End
+        End
+        Begin Section
+            Height =440
+            Name ="詳細"
+            Begin
+                Begin TextBox
+                    Left =0
+                    Top =60
+                    Width =900
+                    Height =300
+                    FontSize =10
+                    FontName ="MS Pゴシック"
+                    Name ="受注ID"
+                    ControlSource ="受注ID"
+                End
+                Begin TextBox
+                    Left =1000
+                    Top =60
+                    Width =2000
+                    Height =300
+                    FontSize =10
+                    FontName ="MS Pゴシック"
+                    Name ="顧客名"
+                    ControlSource ="顧客名"
+                End
+                Begin TextBox
+                    Left =3100
+                    Top =60
+                    Width =3000
+                    Height =300
+                    FontSize =10
+                    FontName ="MS Pゴシック"
+                    Name ="商品名"
+                    ControlSource ="商品名"
+                End
+                Begin TextBox
+                    Left =6200
+                    Top =60
+                    Width =1000
+                    Height =300
+                    FontSize =10
+                    FontName ="MS Pゴシック"
+                    Name ="数量"
+                    ControlSource ="数量"
+                    Format ="#,##0"
+                    TextAlign =3
+                End
+                Begin TextBox
+                    Left =7400
+                    Top =60
+                    Width =1600
+                    Height =300
+                    FontSize =10
+                    FontName ="MS Pゴシック"
+                    Name ="金額"
+                    ControlSource ="金額"
+                    Format ="#,##0"
+                    TextAlign =3
+                End
+                Begin TextBox
+                    Left =9200
+                    Top =60
+                    Width =1000
+                    Height =300
+                    FontSize =10
+                    FontName ="MS Pゴシック"
+                    Name ="状態"
+                    ControlSource ="状態"
+                    TextAlign =2
+                End
+                Begin Line
+                    Left =0
+                    Top =420
+                    Width =10206
+                    Height =0
+                    BorderColor =13421772
+                    Name ="明細罫線"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =480
+            Name ="ページフッター"
+            Begin
+                Begin Line
+                    Left =0
+                    Top =40
+                    Width =10206
+                    Height =0
+                    BorderWidth =1
+                    Name ="フッター罫線"
+                End
+                Begin TextBox
+                    Left =4200
+                    Top =120
+                    Width =1800
+                    Height =300
+                    FontSize =9
+                    FontName ="MS Pゴシック"
+                    Name ="ページ"
+                    ControlSource ="=[Page] & ""/"" & [Pages]"
+                    TextAlign =2
+                End
+            End
+        End
+    End
+End

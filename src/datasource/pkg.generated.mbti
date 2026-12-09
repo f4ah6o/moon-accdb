@@ -13,7 +13,8 @@ pub fn iso_to_serial(String) -> Double raise @common.IrError
 pub fn serial_to_iso(Double) -> String raise @common.IrError
 
 // Errors
-pub suberror DataError {
+#derive(@debug.Debug)
+pub(all) suberror DataError {
   Sql(code~ : String, message~ : String)
   Unsupported(String)
 }

@@ -204,6 +204,7 @@
   },
   "extra": {
     "DividingLines": "NotDefault",
-    "Caption": "受注明細書"
+    "Caption": "受注明細書",
+    "OnOpen": "[Event Procedure]"
   }
 }

@@ -57,6 +57,10 @@
     {
       "kind": "Module",
       "name": "M_共通"
+    },
+    {
+      "kind": "Report",
+      "name": "R_受注一覧"
     }
   ],
   "assets": []

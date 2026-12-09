@@ -42,7 +42,8 @@ pub(all) enum SqlDialect {
 }
 
 ///|
-pub suberror DataError {
+#derive(Debug)
+pub(all) suberror DataError {
   Sql(code~ : String, message~ : String)
   Unsupported(String)
 }
