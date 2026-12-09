@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install Japanese fallback font for PDF E2E
+        run: sudo apt-get update && sudo apt-get install -y fonts-ipafont-gothic
       - name: Public API (.mbti) is committed
         run: |
           moon info
@@ -37,9 +39,30 @@ jobs:
         run: python3 scripts/gen_schemas.py --check
       - run: node scripts/validate_schemas.mjs
       - run: node scripts/check_pkg_deps.mjs
-      - name: Fixtures round-trip through the MoonBit types
+      - name: Fixtures round-trip through the MoonBit types and match compiled IR
         run: |
           moon build --target native
           find fixtures/expected -name '*.json' | sort | while read -r f; do
             ./_build/native/debug/build/cmd/accdbc/accdbc.exe validate "$f"
           done
+          ./_build/native/debug/build/cmd/accdbc/accdbc.exe compile-ir fixtures/raw_dump/sample_orders /tmp/ci_out_ir
+          python3 -c '
+          import json
+          for p in [
+              "db/schema.json",
+              "queries/Q_受注明細.query.json",
+              "queries/Q_月別集計.query.json",
+              "reports/R_受注明細書.report.json",
+              "reports/R_受注一覧.report.json",
+          ]:
+              got = json.load(open(f"/tmp/ci_out_ir/{p}"))
+              exp = json.load(open(f"fixtures/expected/sample_orders/{p}"))
+              assert got == exp, f"golden mismatch: {p}"
+          print("ok: 5 golden IR files matched")
+          '
+      - name: MVP 1 E2E (.baccdb ZIP, SQLite, SVG, bdf.mbt Japanese PDF, VBA refusal) and Web build
+        run: |
+          moon build --target js --release
+          npm run e2e:mvp1
+          npm run build:demo
+          npm run build:web
