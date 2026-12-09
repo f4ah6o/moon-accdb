@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/datasource/memory"
+
+import {
+  "f4ah6o/accdb/datasource",
+  "moonbitlang/core/ref",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MemoryDataSource {
+  queries : Map[String, @datasource.ResultSet]
+  last_params : @ref.Ref[Array[@datasource.Value]]
+  mut in_tx : Bool
+}
+pub fn MemoryDataSource::last_bound_params(Self) -> Array[@datasource.Value]
+pub fn MemoryDataSource::new() -> Self
+pub fn MemoryDataSource::register(Self, String, @datasource.ResultSet) -> Unit
+pub impl @datasource.DataSource for MemoryDataSource
+
+// Type aliases
+
+// Traits
