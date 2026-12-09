@@ -2,6 +2,18 @@ warnings = "-result_error_return"
 
 import {
   "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/schema",
+  "f4ah6o/accdb/ir/query",
+  "f4ah6o/accdb/ir/report",
+  "f4ah6o/accdb/ir/form",
+  "f4ah6o/accdb/ir/vba",
+  "moonbitlang/core/archive/zip",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
 }
+
+options(
+  "allow-experimental-packages": true,
+)
 
 supported_targets = "+js+wasm-gc+native"

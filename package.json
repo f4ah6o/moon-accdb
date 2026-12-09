@@ -4,9 +4,16 @@
   "type": "module",
   "scripts": {
     "schemas": "python3 scripts/gen_schemas.py",
-    "validate": "node scripts/validate_schemas.mjs"
+    "validate": "node scripts/validate_schemas.mjs",
+    "build:demo": "node scripts/build_baccdb.mjs fixtures/raw_dump/sample_orders web/public/sample_orders.baccdb",
+    "e2e:mvp1": "node scripts/e2e_mvp1.mjs",
+    "dev:web": "vite --config web/vite.config.mjs",
+    "build:web": "vite build --config web/vite.config.mjs"
   },
   "devDependencies": {
-    "ajv": "^8.17.1"
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
+    "ajv": "^8.17.1",
+    "bdf.mbt": "^2026.12.5",
+    "vite": "^8.4.2"
   }
 }

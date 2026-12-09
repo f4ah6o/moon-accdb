@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>moon-accdb — Access Report Browser Viewer (MVP 1)</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f172a'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-weight='bold'>A</text></svg>" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">moon-accdb</span>
+        <h1>Access 帳票ブラウザビューア <small>MVP 1</small></h1>
+      </div>
+      <div class="actions">
+        <button id="btn-load-demo" class="btn btn-primary" type="button">
+          デモ (.baccdb) を開く
+        </button>
+        <label class="btn btn-secondary">
+          .baccdb ファイルを開く
+          <input id="input-baccdb" type="file" accept=".baccdb,.zip" hidden />
+        </label>
+        <label class="btn btn-secondary" title="日本語 PDF 埋め込み用の TrueType/OpenType フォント">
+          PDF フォント (.ttf/.otf)
+          <input id="input-font" type="file" accept=".ttf,.otf" hidden />
+        </label>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>パッケージ情報</h2>
+          <dl class="kv" id="pkg-meta">
+            <dt>アプリ名</dt><dd id="meta-app">未読込</dd>
+            <dt>DataSource</dt><dd id="meta-backend">—</dd>
+            <dt>SQLite サイズ</dt><dd id="meta-dbsize">—</dd>
+            <dt>PDF フォント</dt><dd id="meta-font">未設定</dd>
+          </dl>
+        </section>
+
+        <section class="panel">
+          <h2>レポート選択</h2>
+          <select id="select-report" disabled></select>
+          <div id="params-box" class="params-box"></div>
+          <div class="panel-buttons">
+            <button id="btn-run" class="btn btn-primary" type="button" disabled>
+              プレビュー実行
+            </button>
+            <button id="btn-pdf" class="btn btn-accent" type="button" disabled>
+              PDF ダウンロード (bdf.mbt)
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>表示コントロール</h2>
+          <div class="zoom-row">
+            <label for="zoom-range">ズーム: <span id="zoom-val">100%</span></label>
+            <input id="zoom-range" type="range" min="50" max="175" step="5" value="100" />
+          </div>
+          <div id="page-summary" class="muted">ページ: —</div>
+        </section>
+      </aside>
+
+      <main class="viewer">
+        <div id="error-banner" class="error-banner" hidden></div>
+        <div id="status-banner" class="status-banner" hidden></div>
+        <div id="pages-container" class="pages-container">
+          <div class="empty-state">
+            <p>「デモ (.baccdb) を開く」または手元の <code>.baccdb</code> ファイルを選択してください。</p>
+            <p class="muted">
+              Web Worker 内の MoonBit コア + SQLite (OPFS) でクエリ実行・改ページ計算を行い、同一の Display List から SVG プレビューと PDF を生成します。
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.mjs"></script>
+  </body>
+</html>

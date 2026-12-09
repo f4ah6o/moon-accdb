@@ -1,0 +1,18 @@
+warnings = "-result_error_return"
+
+import {
+  "f4ah6o/accdb/ir/common",
+  "f4ah6o/accdb/ir/display",
+  "f4ah6o/accdb/baccdb",
+  "f4ah6o/accdb/bundler",
+  "f4ah6o/accdb/datasource",
+  "f4ah6o/accdb/runtime/layout",
+  "f4ah6o/accdb/render/svg",
+  "f4ah6o/accdb/render/pdf_bdf",
+  "f4ah6o/accdb/validate",
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"

@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/js_bridge"
+
+// Values
+pub fn accdb_open_package(Bytes) -> OpenJsResult
+
+pub fn accdb_pack_baccdb(String, Bytes) -> PackJsResult
+
+pub fn accdb_prepare_bundle(String) -> String
+
+pub fn accdb_run_report(String, String, (String, String) -> String) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct OpenJsResult {
+  ok : Bool
+  error : String
+  meta_json : String
+  sqlite_bytes : Bytes
+}
+
+pub(all) struct PackJsResult {
+  ok : Bool
+  error : String
+  zip : Bytes
+}
+
+// Type aliases
+
+// Traits

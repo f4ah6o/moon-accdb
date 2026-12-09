@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/accdb/compiler/schema"
+
+import {
+  "f4ah6o/accdb/datasource",
+  "f4ah6o/accdb/ir/common",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn compile_raw_schema(String) -> @f4ah6o/accdb/ir/schema.SchemaIr raise @common.IrError
+
+pub fn jsonl_row_to_insert(@f4ah6o/accdb/ir/schema.TableDef, @json.Json) -> (String, Array[@datasource.Value]) raise @common.IrError
+
+pub fn parse_currency_scaled(String) -> Int64 raise @common.IrError
+
+pub fn quote_sqlite_ident(String) -> String
+
+pub fn to_sqlite_ddl(@f4ah6o/accdb/ir/schema.SchemaIr) -> Array[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

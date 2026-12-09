@@ -2,15 +2,44 @@
 package "f4ah6o/accdb/bundler"
 
 import {
+  "f4ah6o/accdb/baccdb",
+  "f4ah6o/accdb/datasource",
   "f4ah6o/accdb/ir/common",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
 pub fn bundle(String) -> Unit raise @common.IrError
 
+pub fn compile_raw_dump(RawDumpInput) -> CompiledBundle raise @common.IrError
+
+pub fn pack_baccdb(CompiledBundle, Bytes) -> Bytes raise @common.IrError
+
 // Errors
 
 // Types and methods
+pub(all) struct CompiledBundle {
+  pkg : @baccdb.Package
+  sqlite_ddl : Array[String]
+  sqlite_inserts : Array[SqliteSeedStmt]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct RawDumpInput {
+  app_name : String
+  accdb_file : String
+  schema_json : String
+  data_jsonl : Map[String, String]
+  queries_sql : Map[String, String]
+  reports_txt : Map[String, String]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct SqliteSeedStmt {
+  sql : String
+  params : Array[@datasource.Value]
+}
 
 // Type aliases
 

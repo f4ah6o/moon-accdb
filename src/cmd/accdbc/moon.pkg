@@ -2,6 +2,8 @@ warnings = "-result_error_return"
 
 import {
   "f4ah6o/accdb/validate",
+  "f4ah6o/accdb/bundler",
+  "f4ah6o/accdb/baccdb",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/env",
 }
