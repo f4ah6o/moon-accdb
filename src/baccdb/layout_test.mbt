@@ -12,27 +12,27 @@ test "object name escaping is reversible" {
       "R_受注明細書", "a/b", "a\\b", "x:y*z?\"<>|", "100%", "%2F", "", "plain",
       "受注/明細:2026",
     ] {
-    assert_eq(unescape_object_name(escape_object_name(name)), name)
+    assert_eq(@baccdb.unescape_object_name(@baccdb.escape_object_name(name)), name)
   }
 }
 
 ///|
 test "escaped names are path safe" {
-  let e = escape_object_name("a/b\\c:d*e?f\"g<h>i|j")
+  let e = @baccdb.escape_object_name("a/b\\c:d*e?f\"g<h>i|j")
   for c in e {
     assert_false("/\\:*?\"<>|".contains_char(c))
   }
-  inspect(escape_object_name("a/b"), content="a%2Fb")
+  inspect(@baccdb.escape_object_name("a/b"), content="a%2Fb")
   // Japanese stays readable in the path.
   inspect(
-    report_path("R_受注明細書"),
+    @baccdb.report_path("R_受注明細書"),
     content="reports/R_受注明細書.report.json",
   )
 }
 
 ///|
 test "manifest check" {
-  let m : Manifest = {
+  let m : @baccdb.Manifest = {
     format: "baccdb",
     format_version: 1,
     app_name: "a",
